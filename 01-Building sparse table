@@ -1,0 +1,41 @@
+#include<iostream>
+#include<algorithm>
+#include<cmath>
+using namespace std;
+
+#define MAX 100000
+int array[MAX];
+int table[MAX][20];
+
+void sp(int n,int log,int array[]){
+    
+    for(int i=0;i<n;i++){
+        table[i][0]=array[i];
+    }
+
+    for(int j=1;j<=log;j++){
+        for(int i=0;i+(1<<j)<=n;i++){
+            table[i][j]=min(table[i][j-1],table[i+(1<<(j-1))][j-1]);
+        }
+    }
+    
+}
+
+int main(){
+    int n;
+    cin>>n;
+    for(int i=0;i<n;i++){
+        cin>>array[i];
+    }
+    int log=(int)log2(n);
+
+    sp(n,log,array);
+
+
+
+
+
+
+
+    return 0;
+}
